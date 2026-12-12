@@ -20,6 +20,24 @@
 
 关联题　[Q26 算子融合与性能瓶颈](./03-gpu-cuda-operators.md#q26)
 
+<a name="q102"></a>
+
+### Q102 · 图中断与重复编译
+
+- [ ] `进阶` `补充练习` 启用 `torch.compile` 后，某个前向函数按 Tensor 值执行 Python 分支，且每批输入长度不同。如何区分 Graph Break、Guard 失败引起的重编译和首次编译开销？
+  - 追问 1：把长度分桶、启用动态形状或将控制流改为张量操作分别解决什么问题？如何验证修改有效？
+
+关联题　[Q30 ONNX 图优化与 torch.compile](#q30) · [Q33 动态形状与优化配置](#q33)
+
+<a name="q103"></a>
+
+### Q103 · 导出后的数值对齐
+
+- [ ] `重点` `补充练习` PyTorch、ONNX Runtime 和 TensorRT 对同一张图给出不同分类结果。如何固定输入、预处理和推理模式，逐步定位首个超出容差的中间张量？
+  - 追问 1：哪些情况下相对误差会误导判断？遇到算子融合导致中间节点消失时，如何缩小排查范围？
+
+关联题　[Q31 TensorRT 构建与调优](#q31) · [Q92 eval、no_grad 与 inference_mode](./01-cpp-python-basics.md#q92)
+
 ## TensorRT 构建与运行
 
 <a name="q31"></a>

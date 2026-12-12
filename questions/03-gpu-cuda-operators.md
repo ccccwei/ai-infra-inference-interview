@@ -16,6 +16,15 @@
 
 关联题　[Q59 Nsight 性能分析](./08-profiling-debugging.md#q59)
 
+<a name="q99"></a>
+
+### Q99 · CUDA 存储层次
+
+- [ ] `重点` `补充练习` 比较寄存器、Local Memory、Shared Memory、L2 和全局内存的可见范围与访问代价。线程私有数组为什么也可能产生设备内存访问？
+  - 追问 1：如何通过编译报告和性能计数器判断展开循环后是否发生寄存器溢出？
+
+关联题　[Q17 GPU 执行模型与 Occupancy](#q17) · [Q19 共享内存与 Bank Conflict](#q19)
+
 <a name="q18"></a>
 
 ### Q18 · 合并访存与向量化
@@ -40,6 +49,15 @@
   - 追问 1：最后一个 Block 的有效元素不足 256 个时，如何处理越界线程和参与规约的掩码？
 
 关联题　[Q65-A 并行规约](./10-coding.md#q65-a)
+
+<a name="q100"></a>
+
+### Q100 · 同步屏障与原子操作
+
+- [ ] `重点` `补充练习` 一个 Block 的线程合作写共享内存，再由部分线程读取。`__syncwarp()`、`__syncthreads()` 和 `atomicAdd` 分别能保证什么？
+  - 追问 1：为什么在只有半个 Block 进入的分支里调用 `__syncthreads()` 有风险？内存栅栏能替代集合屏障吗？
+
+关联题　[Q66 Warp 规约与同步](#q66) · [Q65-A 并行规约](./10-coding.md#q65-a)
 
 ## Tensor Core 与异步流水线
 
@@ -67,6 +85,15 @@
 
 关联题　[Q68 通信与计算重叠](./07-distributed-inference.md#q68)
 
+<a name="q101"></a>
+
+### Q101 · 拷贝与计算重叠
+
+- [ ] `重点` `补充练习` 把输入分成多个分片，如何用双缓冲、不同的 Stream 和 Event 让第 n+1 片上传、第 n 片计算与第 n−1 片回传重叠？
+  - 追问 1：使用了 `cudaMemcpyAsync` 仍然串行，如何检查主机内存类型、拷贝引擎能力和隐式依赖？
+
+关联题　[Q12 DMA 与锁页内存](./02-system-cpu-gpu-basics.md#q12) · [Q95 跨流使用 Tensor](./01-cpp-python-basics.md#q95)
+
 <a name="q23"></a>
 
 ### Q23 · CUDA Graph 与动态推理
@@ -85,6 +112,7 @@
   - 追问 1：Online Softmax 如何在不写出完整 N×N 矩阵的情况下保证数值稳定与结果精确？
   - 追问 2：FlashAttention v2 为什么把外层循环改成遍历 Q 而不是 K/V？
   - 追问 3：Hopper 架构的 TMA 和 WGMMA 给 FlashAttention v3 带来了哪些硬件级收益？
+  - 追问 4：为什么普通 Attention 的中间矩阵随序列长度平方增长？FlashAttention 如何改变 HBM 读写量，标准稠密注意力的算术复杂度是否也随之降低？
 
 关联题　[Q47 从 MHA 到 MLA](./06-llm-vlm-inference.md#q47) · [Q64-B 归一化与 RoPE](./10-coding.md#q64-b)
 
