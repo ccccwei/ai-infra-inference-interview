@@ -1,73 +1,58 @@
-# AI Infra 推理与部署高频面试真题汇总（持续更新）
+# AI Infra 推理与部署面试题库
 
-> **LLM 推理引擎 / TensorRT / Triton / CUDA / Profiling**
->
-> 本仓库聚焦 **AI Infra 推理与部署方向**，按八大模块持续整理公开社区（知乎、牛客、开源面经笔记等）中反复出现的真实高频面试题与连环追问。
->
-> **当前状态**：纯题库与学习自检清单（不含套话八股答案），后续会结合个人源码阅读、工程实践与实测 Profiling 案例逐题补充解答与知乎专栏链接。欢迎提 Issue / PR 补充你遇到的最新推理部署真题！
+面向推理引擎、模型部署、CUDA 算子和推理平台岗位。题目整理自公开面经与社区笔记，另附专项练习。当前以问题和追问为主，适合自测或模拟面试。
 
----
+**10 个模块 · 69 道知识题 · 49 个追问 · 3 个系统设计场景 · 14 项手撕练习**
 
-## 更新日志（Changelog）
+## 从这里开始
 
-- **2026.12.11（v0.6）**：仓库初始化首发，确定八大核心模块分类骨架，首批收录 **65 道**高频真题与常见连环追问（涵盖 C++/Python、CPU/GPU 与 OS 基础、CUDA 与 Tensor Core/异步流水线、ONNX/TensorRT/Triton/量化、vLLM V1/SGLang/DeepSeek MLA & MTP/VLM、多卡与 Profiling 排障、系统设计与手撕清单）。
+- **临近面试**　先做 [必刷 20 题](guides/top-20.md)，每组四题，对照自检目标找出薄弱环节。
+- **专项准备**　任选下方一条岗位路线，从基础题练到系统设计或代码实现。
+- **准备项目面**　用 [项目深挖清单](guides/project-deep-dive.md) 复盘一次优化，讲清基线、证据和取舍。
 
----
+## 按岗位刷题
 
-## 模块目录与导航
+| 岗位路线 | 练完后试着回答 |
+| --- | --- |
+| [LLM / VLM 推理引擎](guides/learning-roadmap.md#engine) | 解释为什么长提示词进入队列后，正在生成的请求也会变慢。 |
+| [模型部署 / GPU 推理工程](guides/learning-roadmap.md#deployment) | 把一个动态分辨率模型从 PyTorch 部署到 GPU，说明如何同时验证精度和延迟。 |
+| [推理算子 / HPC 优化](guides/learning-roadmap.md#kernel) | 从理论上限出发，解释一次 Kernel 优化的收益和代价。 |
+| [推理平台 / Serving 架构](guides/learning-roadmap.md#serving) | 设计一个同时满足首 Token 延迟和吞吐目标的在线推理集群。 |
 
-| 模块 | 文件路径 | 核心覆盖内容 | 题数 |
-| :--- | :--- | :--- | ---: |
-| **一、编程基础（C++ / Python）** | [01-cpp-python-basics.md](./questions/01-cpp-python-basics.md) | 智能指针、移动语义、内存池、多线程与内存序、GIL、`pybind11`、PyTorch 底层 | 9 题 |
-| **二、计算机系统与 CPU/GPU 基础** | [02-system-cpu-gpu-basics.md](./questions/02-system-cpu-gpu-basics.md) | CPU 缓存/SIMD/NUMA、虚拟内存、DMA/Pinned Memory、gRPC/RDMA、FP16/BF16/FP8、算存比估算 | 7 题 |
-| **三、GPU 架构、CUDA 与算子优化** | [03-gpu-cuda-operators.md](./questions/03-gpu-cuda-operators.md) | SM/Warp/Occupancy、合并访存、Bank Conflict、Tensor Core、`cp.async`/TMA、FlashAttention/FlashInfer、GEMM、CUDA Graph | 12 题 |
-| **四、通用模型部署、图编译与服务化** | [04-deployment-onnx-trt-triton.md](./questions/04-deployment-onnx-trt-triton.md) | ONNX、`torch.compile`、TensorRT Build/API/Plugin、PTQ/QAT/W4A16/Block-wise FP8、2:4 稀疏、Triton Server、MPS/MIG、边缘部署 | 15 题 |
-| **五、LLM / VLM 推理引擎与调度** | [05-llm-vlm-inference.md](./questions/05-llm-vlm-inference.md) | Prefill/Decode、KV Cache、MLA、PagedAttention、Continuous Batching、Chunked Prefill、PD 分离、vLLM V1、SGLang、MTP、MoE、VLM | 14 题 |
-| **六、多卡推理、Profiling 与线上排障** | [06-parallel-profiling-ops.md](./questions/06-parallel-profiling-ops.md) | TP/PP/DP/EP 选型、`nsys`/`ncu` 闭环排查、端到端非模型瓶颈、TTFT/TPOT 长尾与 OOM 监控 | 4 题 |
-| **七、高并发推理服务系统设计** | [07-system-design.md](./questions/07-system-design.md) | 长短混部 LLM 集群、多级 KV Cache 缓存、多模型混部推理平台 | 1 组（3 场景） |
-| **八、高频手撕代码与算子清单** | [08-coding-kernels.md](./questions/08-coding-kernels.md) | C++ 并发与内存池、PyTorch Attention 与调度模拟、CUDA Kernel 逐级优化手撕 | 3 类清单 |
+## 完整题库
 
----
+| 模块 | 关键词 | 数量 |
+| --- | --- | ---: |
+| [01 · C++ / Python 与高性能编程](questions/01-cpp-python-basics.md) | 内存管理、并发、GIL、PyTorch | 9 题 |
+| [02 · 计算机系统与硬件基础](questions/02-system-cpu-gpu-basics.md) | 缓存、I/O、网络、精度、Roofline | 7 题 |
+| [03 · GPU 架构与 CUDA 算子优化](questions/03-gpu-cuda-operators.md) | 访存、Tensor Core、GEMM、Attention | 13 题 |
+| [04 · 模型部署与图编译优化](questions/04-deployment-compilers.md) | ONNX、TensorRT、边缘部署 | 7 题 |
+| [05 · 模型量化与压缩](questions/05-quantization.md) | PTQ、QAT、W4A16、FP8、稀疏化 | 4 题 |
+| [06 · LLM / VLM 推理引擎与调度](questions/06-llm-vlm-inference.md) | KV Cache、vLLM、SGLang、MoE | 13 题 |
+| [07 · 分布式推理与通信优化](questions/07-distributed-inference.md) | 并行策略、NCCL、拓扑、PD 分离 | 5 题 |
+| [08 · 性能分析与线上排障](questions/08-profiling-debugging.md) | 性能估算、压测、Nsight、OOM | 6 题 |
+| [09 · 推理服务与系统设计](questions/09-serving-system-design.md) | Triton Server、资源隔离、集群设计 | 5 题 + 3 场景 |
+| [10 · 手撕代码与算子实现](questions/10-coding.md) | C++、PyTorch、调度器、CUDA | 14 项 |
 
-## 细分方向刷题路线
+## 如何自测
 
-| 目标细分方向 | 核心必看模块 | 辅助参考模块 | 常见核心技术栈 |
-| :--- | :--- | :--- | :--- |
-| **LLM / VLM 推理引擎开发** | 一、二、三、五、七、八 | 六 | C++/Python, vLLM (V1), SGLang, TensorRT-LLM, FlashAttention/FlashInfer |
-| **模型部署 / GPU 推理工程** | 一、二、三、四、六、八 | 五 | C++, ONNX, TensorRT, Triton Server, CUDA, Nsight, MPS/MIG |
-| **推理算子 / HPC 优化** | 一（C++）、二、三、八（CUDA） | 五、六 | C++, CUDA, Tensor Core, Triton DSL, CUTLASS/CuTe, Nsight Compute |
-| **推理平台 / Serving 架构** | 二（OS/网络）、四（Triton）、五、六、七 | 一 | PD 分离, 前缀路由, 多级缓存, gRPC, 监控与压测 |
+先独立回答主问题，再逐条回答追问。想保存进度，可以在自己的副本中把 `- [ ]` 改为 `- [x]`。点击题目下方的关联题，可以从原理跳到实现、性能分析或系统设计。
 
----
+- `必刷` 对应首页精选的 20 题，`重点` 用于补齐岗位知识，`进阶` 涉及专项实现与深入分析。优先级是复习建议，未按出现频次统计。
+- `一面`、`二面`、`三面` 是面试轮次参考。`补充练习` 是为覆盖知识点编写的练习，未计作面经原题。
+- 题号固定，按主题排列。旧版 Q62 的三个场景见 [Q62-A 至 Q62-C](questions/09-serving-system-design.md#q62-a)，Q63–Q65 的子项见 [手撕清单](questions/10-coding.md)。
 
-## 目录结构
+## 更新日志
 
-```text
-ai-infra-inference-interview/
-├── README.md                            # 项目总览、导航表与更新日志
-├── questions/                           # 按八大类拆分的结构化题库（持续增补与挂接解答）
-│   ├── 01-cpp-python-basics.md
-│   ├── 02-system-cpu-gpu-basics.md
-│   ├── 03-gpu-cuda-operators.md
-│   ├── 04-deployment-onnx-trt-triton.md
-│   ├── 05-llm-vlm-inference.md
-│   ├── 06-parallel-profiling-ops.md
-│   ├── 07-system-design.md
-│   └── 08-coding-kernels.md
-└── raw-sources/                         # 按月归档的脱敏原始面经采集池
-    └── 2026-12-inbox.md
-```
+- **2026-12-12 · v0.7**　拆分量化、分布式推理和性能分析等主题，新增 Q66–Q73 及配套追问。增加必刷题、岗位路线和项目复盘指南。
+- **2026-12-11 · v0.6**　首版按八个模块收录 Q1–Q65，含 61 道知识题、1 组系统设计和 3 组手撕清单。
 
----
+## 后续计划
 
-## 后续计划增补方向
+- [ ] 补充源码阅读笔记、实测 Profiling 案例、题解与知乎专栏链接。
+- [ ] 扩展语音与 Diffusion 推理，如流式 TTS / ASR、TeaCache、CFG 并行。
+- [ ] 补充国产算力与端侧推理，如昇腾 CANN、llama.cpp、ONNX Runtime、MNN、NCNN。
 
-- [ ] 语音 / Diffusion 生成式模型推理加速高频题（流式 TTS/ASR、TeaCache、CFG 并行等）
-- [ ] 国产算力与端侧推理框架专题（昇腾 CANN / llama.cpp / ONNX Runtime / MNN / NCNN）
-- [ ] 逐题补充工程级精解、源码阅读笔记与实测 Profiling 案例链接
+## 参与贡献
 
----
-
-## 欢迎共建
-
-如果你近期面试遇到新的 AI Infra 推理/部署真题，欢迎提交 **Issue** 或 **PR**（注意对公司内部信息与隐私脱敏），一起把这份题库持续打磨得更实用。
+欢迎通过 Issue 或 PR 分享脱敏面经、补充追问或纠正技术细节。请先阅读 [贡献指南](CONTRIBUTING.md)，待整理的题目可放入 [按月归档的采集池](raw-sources/)。
